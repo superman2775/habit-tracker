@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Steady Habits</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Steady Habits</h1>
+      <p class="subtitle">Keep homework and study habits steady, not stressful.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-button active" data-tab="today">Today</button>
+      <button class="tab-button" data-tab="week">Week</button>
+      <button class="tab-button" data-tab="rewards">Rewards</button>
+      <button class="tab-button" data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="tab-content">
+      <!-- Today -->
+      <section id="tab-today" class="tab-panel active">
+        <h2>Today</h2>
+        <div id="today-summary" class="today-summary"></div>
+        <div id="today-list" class="card-list"></div>
+      </section>
+
+      <!-- Week -->
+      <section id="tab-week" class="tab-panel">
+        <h2>This week</h2>
+        <div id="week-list" class="week-list"></div>
+      </section>
+
+      <!-- Rewards -->
+      <section id="tab-rewards" class="tab-panel">
+        <h2>Rewards</h2>
+        <p class="small-info">Set simple rewards and spend your points when you use them.</p>
+        <div class="points-row">
+          <span>Total points:</span>
+          <span id="points-total" class="points-value">0</span>
+        </div>
+
+        <form id="reward-form" class="inline-form">
+          <input type="text" id="reward-name" placeholder="Reward name (e.g. 30 min gaming)" required>
+          <input type="number" id="reward-cost" placeholder="Points cost" min="1" required>
+          <button type="submit">Add reward</button>
+        </form>
+
+        <div id="reward-list" class="card-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="tab-panel">
+        <h2>Habits</h2>
+        <p class="small-info">Add homework, study or life habits you want to keep steady.</p>
+
+        <form id="habit-form" class="habit-form">
+          <input type="text" id="habit-name" placeholder="Habit (e.g. Math homework 20 min)" required>
+          <select id="habit-type">
+            <option value="homework">Homework</option>
+            <option value="study">Study</option>
+            <option value="life">Life</option>
+          </select>
+          <input type="number" id="habit-target" placeholder="Times per week" min="1" max="7" value="5" required>
+          <input type="number" id="habit-points" placeholder="Points per day" min="1" value="10" required>
+          <button type="submit">Add habit</button>
+        </form>
+
+        <div id="habit-list" class="card-list"></div>
+
+        <button id="reset-data" class="danger-button">Reset all data</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
